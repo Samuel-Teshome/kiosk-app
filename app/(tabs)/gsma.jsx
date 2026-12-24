@@ -30,8 +30,15 @@ export default function Gsma() {
 
   // const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL;
   const hostname = window.location.hostname;
-  const port = 3000;
-  const BASE_URL = `http://${hostname}:${port}`;
+  // const port = 3000;
+  const port =
+    hostname === "localhost" || hostname === "127.0.0.1" ? ":3000" : "";
+  const protocol = window.location.protocol;
+  const BASE_URL = `${protocol}//${hostname}${port}`;
+  // console.log("Window: ", window);
+  // console.log("Location: ", window.location);
+  // console.log("Protocol: ", protocol);
+  // console.log("Hostname: ", hostname);
   // console.log("API URL: ", BASE_URL);
   const [form, setForm] = useState({
     language:
