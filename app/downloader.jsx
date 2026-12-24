@@ -22,9 +22,17 @@ const Downloader = () => {
 
   const hostname_list = window.location.hostname;
   const hostname_download = "kiosk.ati.gov.et";
-  const port = 3000;
-  const BASE_URL_LIST = `http://${hostname_list}:${port}`;
-  const BASE_URL_DOWN = `http://${hostname_download}:${port}`;
+  // const port = 3000;
+  const port =
+    hostname === "localhost" || hostname === "127.0.0.1" ? ":3000" : "";
+  const protocol = window.location.protocol;
+  const BASE_URL_LIST = `${protocol}//${hostname_list}${port}`;
+  const BASE_URL_DOWN = `https://${hostname_download}${port}`;
+  // console.log("Window: ", window);
+  // console.log("Location: ", window.location);
+  // console.log("Protocol: ", protocol);
+  // console.log("Hostname: ", hostname);
+  // console.log("API URL: ", BASE_URL);
 
   const [showFileList, setShowFileList] = useState(false);
   const [loading, setLoading] = useState(false);
