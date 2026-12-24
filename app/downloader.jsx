@@ -24,10 +24,12 @@ const Downloader = () => {
   const hostname_download = "kiosk.ati.gov.et";
   // const port = 3000;
   const port =
-    hostname === "localhost" || hostname === "127.0.0.1" ? ":3000" : "";
+    hostname_list === "localhost" || hostname_list === "127.0.0.1"
+      ? ":3000"
+      : "";
   const protocol = window.location.protocol;
   const BASE_URL_LIST = `${protocol}//${hostname_list}${port}`;
-  const BASE_URL_DOWN = `https://${hostname_download}${port}`;
+  const BASE_URL_DOWN = `https://${hostname_download}$`;
   // console.log("Window: ", window);
   // console.log("Location: ", window.location);
   // console.log("Protocol: ", protocol);
