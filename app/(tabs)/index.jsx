@@ -48,9 +48,16 @@ export default function HomeScreen() {
   // ? "http://192.168.10.10:3000"
   // : "http://localhost:8000";
   const hostname = window.location.hostname;
-  const port = 3000;
-  const BASE_URL = `http://${hostname}:${port}`;
-  // console.log("API URL: ", BASE_URL);
+  // const port = 3000;
+  const port =
+    hostname === "localhost" || hostname === "127.0.0.1" ? ":3000" : "";
+  const protocol = window.location.protocol;
+  const BASE_URL = `${protocol}//${hostname}${port}`;
+  console.log("Window: ", window);
+  console.log("Location: ", window.location);
+  console.log("Protocol: ", protocol);
+  console.log("Hostname: ", hostname);
+  console.log("API URL: ", BASE_URL);
 
   // List of IP addresses and hostnames to check
   // const validHosts = ["192.168.10", "localhost"];
